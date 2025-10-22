@@ -1,35 +1,46 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { ExperienceSection } from "./components/Experience";
+import { AboutMeSection } from "./components/AboutMe";
+import { Header } from "./components/Header";
+import { Navbar } from "./components/Navbar";
+import { ServicesSection } from "./components/Services";
+import { TopBar } from "./components/TopBar";
+import { CertificatesSection } from "./components/Certificates";
+import { Footer } from "./components/Footer";
+import { FAQSection } from "./components/Faq";
+import { CTASection } from "./components/CTA";
+import { useState } from "react";
+import { AnimatePresence } from "motion/react";
+import { ContactModal } from "./components/ContactModal";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [showModal, setShowModal] = useState(false);
+
+  const handleClose = () => {
+    setShowModal(false);
+  };
+
+  const handleShow = () => {
+    setShowModal(true);
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="h-dvh overflow-y-scroll">
+      <AnimatePresence>
+        {showModal && <ContactModal onClose={handleClose} />}
+      </AnimatePresence>
+
+      <TopBar />
+      <Navbar onShowModal={handleShow} />
+      <Header />
+      <AboutMeSection />
+      <ExperienceSection />
+      <ServicesSection />
+      <CTASection />
+      <CertificatesSection />
+      <FAQSection />
+      <Footer />
+    </div>
+  );
 }
 
-export default App
+export default App;

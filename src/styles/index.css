@@ -1,2 +1,33 @@
 @import "tailwindcss";
-@import "./fonts.css";
+@import "./theme.css";
+
+body {
+  @apply bg-white;
+}
+
+* {
+  --sb-track-color: #ffffff;
+  --sb-thumb-color: #236dd4;
+  --sb-size: 14px;
+}
+
+*::-webkit-scrollbar {
+  width: var(--sb-size);
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 12px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 12px;
+  border: 2px solid #ffffff;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+  }
+}
